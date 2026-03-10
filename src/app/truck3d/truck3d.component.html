@@ -1,0 +1,92 @@
+<div class="controls">
+  <label>Speed:</label>
+  <select [(ngModel)]="speedMultiplier" (change)="onSpeedChange()">
+    <option [value]="0.5">0.5x</option>
+    <option [value]="1">1x</option>
+    <option [value]="2">2x</option>
+    <option [value]="5">5x</option>
+    <option [value]="10">10x</option>
+  </select>
+
+  <button (click)="play()">Play</button>
+  <button (click)="pause()">Pause</button>
+  <button (click)="resume()">Resume</button>
+<!--  <button (click)="stepForward()">Step</button>-->
+  <button (click)="reverse()">Reverse</button>
+  <div class="progress">
+    Overall Progress: {{progress}}%
+  </div>
+  <div class="progress">
+<!--    Layer Progress: {{layerProgress}}%-->
+  </div>
+
+  <div class="progress">
+    Utilization: {{utilization}}%
+  </div>
+  <button (click)="reset()">Reset</button>
+  <button (click)="toggleEmptySpace()" [class.active]="showEmptySpace">
+    {{showEmptySpace ? '🟧 Hide' : '🟧 Show'}} Empty Space
+  </button>
+  <button (click)="toggleXray()" [class.active]="xrayMode">
+    {{xrayMode ? '👁️ Solid View' : '🔍 X-Ray View'}}
+  </button>
+
+  <div class="progress">
+    Progress: {{ progress }}%
+  </div>
+  <div class="volume-stats">
+    <div class="stat-row">
+      <span class="stat-label">📦 Used:</span>
+      <span class="stat-value used">{{usedVolume}} units³</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label">🟧 Empty:</span>
+      <span class="stat-value empty">{{emptyVolume}} units³</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label">📐 Total:</span>
+      <span class="stat-value">{{totalVolume}} units³</span>
+    </div>
+  </div>
+</div>
+<div class="route-panel">
+
+  <h3>Route Stops</h3>
+
+  <div *ngFor="let route of routes; let i = index"
+       class="route-item">
+
+    <div class="color-box"
+         [style.background]=" '#' + route.color.toString(16)">
+    </div>
+
+    <div class="route-name">
+      Stop {{route.id}} - {{route.name}}
+    </div>
+
+  </div>
+
+</div>
+<div #rendererContainer class="three-container">
+  <!-- Hover tooltip -->
+  <div class="box-tooltip" *ngIf="hoveredBoxData && !selectedBoxData"
+       [style.left.px]="tooltipX" [style.top.px]="tooltipY">
+    <div class="tooltip-title">Box #{{hoveredBoxData.index + 1}}</div>
+    <div>Size: {{hoveredBoxData.width}} × {{hoveredBoxData.height}} × {{hoveredBoxData.depth}}</div>
+    <div>Route: {{hoveredBoxData.routeName}}</div>
+    <div>Volume: {{hoveredBoxData.width * hoveredBoxData.height * hoveredBoxData.depth}}</div>
+  </div>
+</div>
+
+<!-- Selected box info panel -->
+<div class="selected-box-panel" *ngIf="selectedBoxData">
+  <h3>📦 Selected Box Info</h3>
+  <div class="info-row"><span class="label">Box #</span><span class="value">{{selectedBoxData.index + 1}}</span></div>
+  <div class="info-row"><span class="label">Width</span><span class="value">{{selectedBoxData.width}}</span></div>
+  <div class="info-row"><span class="label">Height</span><span class="value">{{selectedBoxData.height}}</span></div>
+  <div class="info-row"><span class="label">Depth</span><span class="value">{{selectedBoxData.depth}}</span></div>
+  <div class="info-row"><span class="label">Volume</span><span class="value">{{selectedBoxData.width * selectedBoxData.height * selectedBoxData.depth}}</span></div>
+  <div class="info-row"><span class="label">Route</span><span class="value">{{selectedBoxData.routeName}}</span></div>
+  <div class="info-row"><span class="label">Route ID</span><span class="value">{{selectedBoxData.route}}</span></div>
+  <button class="close-btn" (click)="selectedBox = null; selectedBoxData = null">✕ Close</button>
+</div>
